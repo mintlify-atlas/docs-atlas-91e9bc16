@@ -1,0 +1,106 @@
+{
+  "projectType": "saas",
+  "projectName": "Apollo",
+  "projectDescription": "Apollo is a deep research meta agent that orchestrates a team of specialized AI agents to automatically plan, gather, analyze, and synthesize comprehensive research reports from a user's query.",
+  "theme": "palm",
+  "primaryColor": "#94cb04",
+  "lightColor": "#545454",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "deployment"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "architecture/overview",
+              "architecture/research-flow",
+              "architecture/agents",
+              "architecture/memory-rag"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/environment-variables",
+              "configuration/ai-providers",
+              "configuration/database"
+            ]
+          },
+          {
+            "group": "Frontend",
+            "pages": [
+              "frontend/overview",
+              "frontend/setup"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Authentication",
+            "pages": [
+              "api-reference/auth/signup",
+              "api-reference/auth/signin",
+              "api-reference/auth/google-signin",
+              "api-reference/auth/me"
+            ]
+          },
+          {
+            "group": "Research",
+            "pages": [
+              "api-reference/research/create",
+              "api-reference/research/get",
+              "api-reference/research/list",
+              "api-reference/research/history",
+              "api-reference/research/updates",
+              "api-reference/research/share"
+            ]
+          },
+          {
+            "group": "Real-time",
+            "pages": [
+              "api-reference/realtime/signalr-hub"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Multi-agent architecture with Apollo (Coordinator), Athena (Research Engine), and Hermes (Research Analyzer)",
+    "Dynamic research planning: auto-generates core research questions instead of using a fixed outline",
+    "Self-Reflective RAG for identifying and filling knowledge gaps during research",
+    "Two-stage synthesis: Kernel Memory per-section + large-context LLM (GPT-4.1 or Gemini) for final report",
+    "Asynchronous event-driven processing via .NET channels for concurrent research tasks",
+    "Real-time client updates via SignalR hub",
+    "Web search and content retrieval via Exa AI integration",
+    "PostgreSQL + pgvector vector database for semantic memory storage",
+    "JWT-based authentication with email and Google OAuth sign-in",
+    "Shareable research reports via public link"
+  ],
+  "publicApiSurface": [
+    "POST /api/auth/signup",
+    "POST /api/auth/signin",
+    "POST /api/auth/google-signup",
+    "GET /api/auth/me",
+    "POST /api/research",
+    "GET /api/research",
+    "GET /api/research/{researchId}",
+    "GET /api/research/history",
+    "GET /api/research/{researchId}/updates",
+    "GET /api/research/share/{reportId}",
+    "SignalR Hub: /hubs/research"
+  ]
+}
